@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h1>Liste des auteurs</h1>
+<!-- 🔍 Formulaire de recherche -->
+<form method="get" action="{{ path('app_AfficheAuthor') }}">
+    <label for="min">Min Number:</label>
+    <input type="number" id="min" name="min" value="{{ app.request.get('min') }}">
+
+    <label for="max">Max Number:</label>
+    <input type="number" id="max" name="max" value="{{ app.request.get('max') }}">
+
+    <button type="submit">Search</button>
+    
+</form>
+
+<br>
+
+<!-- 🗑️ Bouton suppression auteurs sans livres -->
+<form method="post" action="{{ path('app_deleteAuthorsWithNoBooks') }}">
+    <button type="submit" onclick="return confirm('Supprimer tous les auteurs sans livres ?');">
+        Supprimer les auteurs sans livres
+    </button>
+</form>
+
+<br>
+<a href="{{ path('app_add') }}">Ajouter un auteur</a>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Nb Livres</th>
+        <th>Actions</th>
+    </tr>
+    {% for author in author %}
+    <tr>
+        <td>{{ author.id }}</td>
+        <td>{{ author.username }}</td>
+        <td>{{ author.email }}</td>
+        <td>{{ author.nbrBook }}</td>
+        <td>
+            <a href="{{ path('app_edit', {id: author.id}) }}">Modifier</a> |
+            <a href="{{ path('app_delete', {id: author.id}) }}" onclick="return confirm('Voulez-vous vraiment supprimer cet auteur ?')">Supprimer</a> |
+            <a href="{{ path('author_detailAuthor', {id: author.id}) }}">Détails</a> |
+            
+            <!--  VOICI L'AJOUT QUE VOUS AVEZ DEMANDÉ  -->
+            <a href="{{ path('app_addBook') }}">Ajouter un livre</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</table>
+    
+</body>
+</html>

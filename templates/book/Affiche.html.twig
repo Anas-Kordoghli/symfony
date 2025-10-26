@@ -1,0 +1,47 @@
+<h1>Liste des Livres</h1>
+
+
+{% if book is not empty %}
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Publication Date</th>
+                <th>Published</th>
+                <th>Author</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in book %}
+                <tr>
+                    <td>{{ b.title }}</td>
+                    <td>{{ b.category }}</td>
+                    <td>{{ b.publicationDate ? b.publicationDate|date('Y-m-d') : 'N/A' }}</td>
+                    <td>{{ b.published ? 'Oui' : 'Non' }}</td>
+                    <td>{{ b.author ? b.author.username : 'N/A' }}</td>
+                    <td>
+                         <a href="{{ path('app_showBook', {'id': b.getRef()}) }}">Show</a> |
+                        <a href="{{ path('app_editBook', {'id': b.getRef()}) }}">Edit</a> |
+                        <a href="{{ path('app_deleteBook', {'id': b.getRef()}) }}" onclick="return confirm('Supprimer ce livre ?');">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <p><strong>Number of published books :</strong> {{ numPublishedBooks }}</p>
+    <p><strong>Number of unpublished books :</strong> {{ numUnPublishedBooks }}</p>
+
+{% else %}
+    <p style="color: red; font-weight: bold;">No Books found.</p>
+{% endif %}
+
+<br>
+<a href="{{ path('app_addBook') }}">➕ Ajouter un nouveau livre</a>
+<br>
+
+<!--  VOICI L'AJOUT QUE VOUS AVEZ DEMANDÉ  -->
+<a href="{{ path('app_AfficheAuthor') }}">⬅ Retourner vers la liste des auteurs</a>

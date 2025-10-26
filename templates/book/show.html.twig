@@ -1,0 +1,9 @@
+<h1>Détails du livre</h1>
+
+<p><strong>Title :</strong> {{ book.getTitle() }}</p>
+<p><strong>Category :</strong> {{ book.getCategory() }}</p>
+<p><strong>Publication Date :</strong> {{ book.getPublicationDate() ? book.getPublicationDate()|date('Y-m-d') : 'N/A' }}</p>
+<p><strong>Published :</strong> {{ book.isPublished() ? 'Oui' : 'Non' }}</p>
+<p><strong>Author :</strong> {{ book.getAuthor() ? book.getAuthor().getUsername() : 'N/A' }}</p>
+
+<a href="{{ path('app_AfficheBook') }}">Retour à la liste des livres</a>

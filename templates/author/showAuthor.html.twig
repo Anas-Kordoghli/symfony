@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails de l'auteur</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        .card {
+            border: 1px solid #333;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 2px 2px 10px #aaa;
+            border-radius: 10px;
+        }
+        img {
+            max-width: 200px;
+            margin-bottom: 15px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 15px;
+            background: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .back-link:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>{{ author.username | upper }}</h1>
+        
+        <p><strong>Email :</strong> {{ author.email }}</p>
+        <p><strong>Nombre de livres :</strong> {{ author.nbrBook }}</p>
+
+        <a class="back-link" href="{{ path('app_AfficheAuthor') }}">⬅ Retour à la liste</a>
+    </div>
+</body>
+</html>

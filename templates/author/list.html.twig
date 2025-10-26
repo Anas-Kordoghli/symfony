@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ma page Symfony</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: auto;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        img {
+            display: block;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+<h1> le nombre des auteurs est : {{ authors | length }}</h1>
+<table>
+  <tr>
+    <th>id</th>
+    <th>picture</th>
+    <th>username</th>
+    <th>email</th>
+    <th>nb_books</th>
+    <th>Actions</th> 
+  </tr>
+  {% for a in authors %}
+  <tr>
+    <td>{{ a.id }}</td>
+    <td><img src="{{ a.picture }}" alt="{{ a.username }}" width="100"></td>
+    <td>{{ a.username | upper }}</td>
+    <td>{{ a.email }}</td>
+    <td>{{ a.nb_books }}</td>
+     <td>
+      <a href="{{ path('author_details', {'id': a.id}) }}">Détails</a>
+    </td>
+  </tr>
+   {% else %}
+   <h1> tabeau est vide<h2>
+  {% endfor %}
+</table>
+{% set nbTotal = 0 %}
+{% for a in authors %}
+{% set nbTotal=nbTotal+a.nb_books %}    
+{% endfor %}
+<p>le nombre total des livres de tous les auteurs :{{nbTotal}} </p>
+</body>
+</html>
